@@ -37,6 +37,9 @@
   @media (min-width: 760px) { .wrap { padding: 0 40px; } }
   .num { font-family: var(--serif); font-variant-numeric: tabular-nums lining-nums; }
 
+  .skip { position: absolute; left: -999px; top: 8px; z-index: 50; background: var(--green); color: var(--white); padding: 8px 14px; border-radius: 4px; }
+  .skip:focus { left: 8px; }
+
   /* Nav */
   .nav { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
   .nav .wrap { display: flex; align-items: center; gap: 20px; height: 64px; }
@@ -129,11 +132,17 @@
   .group-title { font: 500 1.05rem var(--sans); color: var(--brass); margin: 56px 0 0; padding-bottom: 12px; }
   .group-title:first-of-type { margin-top: 0; }
   .poster { margin: 24px 0 0; max-width: 640px; }
+  .venture .poster a { border-color: rgba(255,255,255,.18); }
+  .venture .poster figcaption { color: #a8bdb2; }
   .poster a { display: block; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; background: var(--white); }
   .poster img { width: 100%; height: auto; display: block; }
   .poster figcaption { font-size: .86rem; color: var(--muted); margin-top: 8px; }
   .entry .tags { margin-top: 18px; }
   .group-title + .entry { border-top: 2px solid var(--ink); }
+
+  .photos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 24px; max-width: 760px; }
+  .photos img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 3px; }
+  @media (max-width: 560px) { .photos { grid-template-columns: repeat(3, 1fr); } .photos img:nth-child(n+4) { display: none; } }
 
   /* Venture panel (inverted) */
   .venture { background: var(--green); color: var(--white); border-top: 0; }
@@ -154,6 +163,12 @@
   .certs { display: grid; gap: 28px; }
   @media (min-width: 640px) { .certs { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1040px) { .certs { grid-template-columns: repeat(3, 1fr); gap: 36px 32px; } }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -12px 0 32px; }
+  .filters button { font: 500 .88rem var(--sans); padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--rule); background: transparent; color: var(--ink-soft); cursor: pointer; }
+  .filters button:hover { border-color: var(--green); color: var(--green); }
+  .filters button[aria-selected="true"] { background: var(--green); border-color: var(--green); color: var(--white); }
+  .filters b { font-weight: 600; margin-left: 4px; opacity: .7; }
+  .cert[hidden] { display: none; }
   .cert { display: flex; flex-direction: column; gap: 10px; }
   .cert-thumb { display: block; aspect-ratio: 1233 / 952; overflow: hidden; border: 1px solid var(--rule); border-radius: 4px; background: var(--white); box-shadow: 0 14px 30px -22px rgba(20,38,32,.5); }
   .cert-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -215,6 +230,7 @@
   .contact .btn-line { border-color: #b9c7bf; color: var(--paper); }
   .contact .btn-line:hover { background: var(--paper); color: var(--ink); }
   footer { background: var(--ink); color: #8b9d94; font-size: .86rem; padding: 22px 0 30px; border-top: 1px solid rgba(255,255,255,.1); }
+  footer a { color: #c9d6cd; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
 
   /* Certificate dialog */
@@ -239,6 +255,7 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#aspiration">Skip to content</a>
 
 <nav class="nav" aria-label="Main">
   <div class="wrap">
@@ -343,6 +360,10 @@
           <div><b class="num">₹1,018 cr</b><span>net auto cash in FY25</span></div>
           <div><b class="num">−34.6%</b><span>finance costs in FY25</span></div>
         </div>
+        <figure class="poster">
+          <a href="assets/img/fig-tata-debt.jpg" target="_blank" rel="noopener"><img src="assets/img/fig-tata-debt.jpg" alt="Bar chart of Tata Motors net automotive debt from FY21 to FY25, falling from a peak of 48,679 crore to net cash" loading="lazy" width="1200" height="358"></a>
+          <figcaption>From the report: net automotive debt (₹ crore), FY21 to FY25.</figcaption>
+        </figure>
         <div class="evidence"><span class="label">Evidence</span><a class="btn btn-line btn-sm" href="assets/reports/tata-motors-leverage-analysis.pdf" data-preview="assets/reports/tata-motors-leverage-analysis.pdf" data-title="Tata Motors leverage analysis">Read the report</a><a class="btn btn-line btn-sm" href="assets/reports/tata-motors-leverage-analysis.pdf" download>Download PDF</a></div>
         <div class="tags"><span class="tag">Operating leverage</span><span class="tag">Financial leverage</span><span class="tag">Capital structure</span><span class="tag">Peer benchmarking</span><span class="tag">Modigliani–Miller</span></div>
       </div>
@@ -364,6 +385,10 @@
           <div><b class="num">19.4% → 29.3%</b><span>return on net worth</span></div>
           <div><b class="num">Nil</b><span>borrowings at FY2026</span></div>
         </div>
+        <figure class="poster">
+          <a href="assets/img/fig-bajaj-equity-debt.jpg" target="_blank" rel="noopener"><img src="assets/img/fig-bajaj-equity-debt.jpg" alt="Bar chart of Bajaj Auto shareholders equity and small interest-bearing borrowings, FY2022 to FY2026" loading="lazy" width="1200" height="669"></a>
+          <figcaption>From the report: shareholders' equity against interest-bearing borrowings (₹ crore), FY2022 to FY2026.</figcaption>
+        </figure>
         <div class="evidence"><span class="label">Evidence</span><a class="btn btn-line btn-sm" href="assets/reports/bajaj-auto-financing-strategy.pdf" data-preview="assets/reports/bajaj-auto-financing-strategy.pdf" data-title="Bajaj Auto financing strategy">Read the report</a><a class="btn btn-line btn-sm" href="assets/reports/bajaj-auto-financing-strategy.pdf" download>Download PDF</a></div>
         <div class="tags"><span class="tag">Sources of finance</span><span class="tag">Ratio analysis</span><span class="tag">Capital structure</span><span class="tag">Peer benchmarking</span><span class="tag">Pecking Order theory</span></div>
       </div>
@@ -418,13 +443,13 @@
       <p>Hands-on work outside the classroom: a business we ran with real customers and real money, and a field study inside a working manufacturing unit.</p>
     </div>
     <article class="entry">
-      <div class="entry-meta"><b>Live project, startup</b><span>LPU, Phagwara</span><span>Team of three</span></div>
+      <div class="entry-meta"><b>Live project, startup</b><span>MKTM503 Brand the Unbranded, LPU</span><span>Team of three</span><span>Phagwara, Sep 2026</span></div>
       <div>
         <h3>The Resin Studio: brand the unbranded</h3>
-        <p>We turned handmade resin products into a branded, made-to-order gifting business for students around LPU and Phagwara, and sold through Instagram, WhatsApp and LinkedIn.</p>
+        <p>We turned handmade resin products into a branded, made-to-order gifting business for students around LPU and Phagwara: initial keychains, charms, hairpins, bag charms and resin idols, personalised with each customer's initials, colours and flowers. We sold through Instagram, WhatsApp and LinkedIn.</p>
         <dl class="rot">
-          <div><dt>My contribution</dt><dd>Ran the business with two classmates: STP analysis, mapping local competitors, setting prices from ₹149, and tracking orders, costs and profit.</dd></div>
-          <div><dt>Leadership and teamwork</dt><dd>Shared decisions on brand identity and packaging, handled customer orders and B2B outreach, and split work across the team.</dd></div>
+          <div><dt>My contribution</dt><dd>Ran the business with two classmates: STP analysis, mapping five local gift competitors, pricing from ₹149, and tracking orders, costs and profit in a financial tracker. Rated 10 out of 10 by my group.</dd></div>
+          <div><dt>Brand and positioning</dt><dd>Positioned as personal, affordable gifting with made-to-order customisation as the point of difference. Pastel brand palette, branded packaging with a thank-you note, and a made-to-order model that avoids unsold stock.</dd></div>
           <div><dt>Outcome</dt><dd>64 orders including repeat customers, ₹24,110 revenue on ₹6,800 cost, and ₹17,310 profit.</dd></div>
         </dl>
         <div class="figs">
@@ -433,10 +458,19 @@
           <div><b class="num">₹17,310</b><span>profit</span></div>
           <div><b class="num">71.8%</b><span>profit margin</span></div>
         </div>
-        <p class="learned"><b>What I learned:</b> how pricing and cost decisions show up directly in profit. Tracking every order against its material and packaging cost is the same discipline I use when I read a company's income statement.</p>
+        <div class="photos">
+          <img src="assets/img/resin-1.jpg" alt="Resin keychains with pressed flowers" loading="lazy" width="600" height="600">
+          <img src="assets/img/resin-2.jpg" alt="Resin initial letters with evil-eye charms" loading="lazy" width="600" height="600">
+          <img src="assets/img/resin-3.jpg" alt="Orange resin initial keychain" loading="lazy" width="600" height="600">
+          <img src="assets/img/resin-4.jpg" alt="Resin initials with flowers and gold flakes" loading="lazy" width="600" height="600">
+          <img src="assets/img/resin-5.jpg" alt="Resin idols in different colours" loading="lazy" width="600" height="600">
+        </div>
+        <p class="learned"><b>What I learned:</b> how pricing and cost decisions show up directly in profit, which is the same discipline I use when I read a company's income statement. A bulk-order pitch on LinkedIn didn't convert, but it taught me how B2B selling differs from selling to students.</p>
         <div class="evidence">
           <span class="label">Evidence</span>
+          <a class="btn btn-line btn-sm" href="assets/reports/resin-studio-brand-the-unbranded.pdf" data-preview="assets/reports/resin-studio-brand-the-unbranded.pdf" data-title="The Resin Studio: Brand the Unbranded">Read the report</a>
           <a class="btn btn-line btn-sm" href="https://www.instagram.com/the.resin._studio/" target="_blank" rel="noopener">Instagram: @the.resin._studio</a>
+          <a class="btn btn-line btn-sm" href="https://www.linkedin.com/posts/nandini-chopra-122ba92b8_brandlaunch-marketingproject-entrepreneurship-activity-7497956373628882944-Mvbz" target="_blank" rel="noopener">LinkedIn launch post</a>
         </div>
       </div>
     </article>
@@ -451,6 +485,10 @@
           <div><dt>Outcome</dt><dd>Identified the CNC machines as the likely bottleneck and proposed a low-cost plan: 5S, a daily output log, lot tags, faster CNC set-ups (SMED), a monthly forecast and basic safety measures.</dd></div>
         </dl>
         <p class="learned"><b>What I learned:</b> layout, capacity and forecasting are linked. A cluttered floor lets work-in-progress pile up and hides the bottleneck, and without records a business has no basis for planning how much work it can take on.</p>
+        <figure class="poster">
+          <a href="assets/img/fig-machining-layout.jpg" target="_blank" rel="noopener"><img src="assets/img/fig-machining-layout.jpg" alt="Facility layout diagram of the machining unit showing machines, storage areas and loading bays" loading="lazy" width="1178" height="965"></a>
+          <figcaption>From the report: the facility layout our group drew from observation.</figcaption>
+        </figure>
         <div class="evidence"><span class="label">Evidence</span><a class="btn btn-line btn-sm" href="assets/reports/machining-unit-operations-study.pdf" data-preview="assets/reports/machining-unit-operations-study.pdf" data-title="Operations study: machining unit">Read the report</a><a class="btn btn-line btn-sm" href="assets/reports/machining-unit-operations-study.pdf" download>Download PDF</a></div>
       </div>
     </article>
@@ -463,6 +501,7 @@
       <h2>Certificates and skill development</h2>
       <p>Eleven LinkedIn Learning courses in finance, accounting and Excel, about 25 hours of study, each with a certificate you can open and verify. Select a certificate to preview it.</p>
     </div>
+    <div class="filters" role="tablist" aria-label="Filter certificates" id="certFilters"></div>
     <div class="certs" id="certGrid"></div>
 
     <div class="more-certs">
@@ -493,7 +532,8 @@
         <tr><td>Cash flow forecasting</td><td>Excel: Learning Cash Flow Forecasting certificate</td></tr>
         <tr><td>Corporate governance</td><td>Finance Foundations: Corporate Governance certificate; agency theory in the Bajaj Auto project</td></tr>
         <tr><td>Data management and analysis in Excel</td><td>Excel: Managing and Analyzing Data (PMI-accredited); PLFS project</td></tr>
-        <tr><td>Pricing, costing and profit tracking</td><td>The Resin Studio: ₹17,310 profit at a 71.8% margin</td></tr>
+        <tr><td>Pricing, costing and profit tracking</td><td>The Resin Studio: financial tracker, ₹17,310 profit at a 71.8% margin</td></tr>
+        <tr><td>Marketing: STP, positioning and branding</td><td>The Resin Studio (MKTM503): STP, competitor mapping, brand identity, Instagram and LinkedIn launch</td></tr>
         <tr><td>Employee engagement and motivation</td><td>Google Operations Center HR study: job enrichment, recognition, skill-building</td></tr>
         <tr><td>Change management and technology adoption</td><td>Google Operations Center HR study: structured onboarding, peer support, practical training</td></tr>
         <tr><td>Work design and well-being</td><td>Google Operations Center HR study: cross-training, job shadowing, flexible work and workload planning</td></tr>
@@ -501,7 +541,7 @@
         <tr><td>Professional communication</td><td>Email interview with an industry professional for the HR study</td></tr>
         <tr><td>Business storytelling and presentation</td><td>Presenting Financial Information certificate; project presentations</td></tr>
         <tr><td>Tools</td><td>MS Excel, Google Sheets, MS Office, PowerPoint, Tally, Canva</td></tr>
-        <tr><td>Power skills</td><td>Analytical thinking, communication, adaptability, teamwork (10/10 peer ratings on three group projects)</td></tr>
+        <tr><td>Power skills</td><td>Analytical thinking, communication, adaptability, teamwork (10/10 peer ratings on four group projects)</td></tr>
       </tbody>
     </table>
   </div>
@@ -546,6 +586,7 @@
       <li><h3>Publish working files</h3><p>Four project reports are now on this page. Next: add the Excel workings behind the Bajaj Auto and Tata Motors analyses.</p><span class="status go">In progress</span></li>
       <li><h3>30 hours of LinkedIn Learning</h3><p>About 25 hours done across eleven courses. Next: valuation and financial modelling courses to reach 30 hours.</p><span class="status go">In progress</span></li>
       <li><h3>Competitions and case studies</h3><p>Take part in a finance case competition or stock-pitch event, and submit a case study.</p><span class="status next">Planned</span></li>
+      <li><h3>Active professional profiles</h3><p>Post each project and certificate on LinkedIn, and keep this portfolio updated as new work is added.</p><span class="status go">Ongoing</span></li>
       <li><h3>Leadership and volunteering</h3><p>Join a campus finance or HR club and take on an organising role.</p><span class="status next">Planned</span></li>
     </ol>
   </div>
@@ -575,7 +616,7 @@
     </div>
   </div>
 </section>
-<footer><div class="wrap"><span>© <span id="yr">2026</span> Taanvi Sharma</span><span>Phagwara, Punjab, India</span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Taanvi Sharma, Phagwara, Punjab, India</span><a href="#top">Back to top</a></div></footer>
 
 <dialog id="dlg">
   <div class="dlg-head"><h3 id="dlgTitle">Certificate</h3><button class="dlg-close" id="dlgClose" aria-label="Close preview">×</button></div>
@@ -586,17 +627,17 @@
   /* To add a certificate with proof: put the PDF in assets/certificates/<slug>.pdf
      and a thumbnail in assets/thumbs/<slug>.png, then add a line here. */
   const certs = [
-    { slug: "financial-planning-and-analysis-foundations", title: "Financial Planning and Analysis (FP&amp;A) Foundations", issuer: "LinkedIn Learning", date: "Nov 2026", hours: "3h" },
-    { slug: "finance-foundations", title: "Finance Foundations", issuer: "LinkedIn Learning", date: "Nov 2026", hours: "3h 43m" },
-    { slug: "excel-learning-cash-flow-forecasting", title: "Excel: Learning Cash Flow Forecasting", issuer: "LinkedIn Learning", date: "Nov 2026", hours: "3h 40m" },
-    { slug: "finance-foundations-corporate-governance", title: "Finance Foundations: Corporate Governance", issuer: "LinkedIn Learning", date: "Nov 2026", hours: "2h 3m" },
-    { slug: "finance-and-accounting-tips", title: "Finance and Accounting Tips", issuer: "LinkedIn Learning", date: "Nov 2026", hours: "2h 1m" },
-    { slug: "excel-scenario-planning-and-analysis", title: "Excel: Scenario Planning and Analysis", issuer: "LinkedIn Learning", date: "Nov 2026", hours: "2 PMI PDUs" },
-    { slug: "excel-managing-and-analyzing-data", title: "Excel: Managing and Analyzing Data", issuer: "LinkedIn Learning", date: "Nov 2026", hours: "1 PMI PDU" },
-    { slug: "excel-financial-modeling-dynamic-arrays", title: "Excel: Financial Modeling with Dynamic Arrays", issuer: "LinkedIn Learning", date: "Nov 2026", hours: "2h 40m" },
-    { slug: "reading-corporate-financial-statements", title: "Reading Corporate Financial Statements", issuer: "LinkedIn Learning", date: "Nov 2026", hours: "1h 8m" },
-    { slug: "forecasting-using-financial-statements", title: "Forecasting Using Financial Statements", issuer: "LinkedIn Learning", date: "Nov 2026", hours: "2h 5m" },
-    { slug: "presenting-financial-information", title: "Presenting Financial Information", issuer: "LinkedIn Learning", date: "Nov 2026", hours: "2h 4m" }
+    { slug: "financial-planning-and-analysis-foundations", cat: "fin", title: "Financial Planning and Analysis (FP&amp;A) Foundations", issuer: "LinkedIn Learning", date: "Nov 2026", hours: "3h" },
+    { slug: "finance-foundations", cat: "fin", title: "Finance Foundations", issuer: "LinkedIn Learning", date: "Nov 2026", hours: "3h 43m" },
+    { slug: "excel-learning-cash-flow-forecasting", cat: "model", title: "Excel: Learning Cash Flow Forecasting", issuer: "LinkedIn Learning", date: "Nov 2026", hours: "3h 40m" },
+    { slug: "finance-foundations-corporate-governance", cat: "fin", title: "Finance Foundations: Corporate Governance", issuer: "LinkedIn Learning", date: "Nov 2026", hours: "2h 3m" },
+    { slug: "finance-and-accounting-tips", cat: "fin", title: "Finance and Accounting Tips", issuer: "LinkedIn Learning", date: "Nov 2026", hours: "2h 1m" },
+    { slug: "excel-scenario-planning-and-analysis", cat: "model", title: "Excel: Scenario Planning and Analysis", issuer: "LinkedIn Learning", date: "Nov 2026", hours: "2 PMI PDUs" },
+    { slug: "excel-managing-and-analyzing-data", cat: "model", title: "Excel: Managing and Analyzing Data", issuer: "LinkedIn Learning", date: "Nov 2026", hours: "1 PMI PDU" },
+    { slug: "excel-financial-modeling-dynamic-arrays", cat: "model", title: "Excel: Financial Modeling with Dynamic Arrays", issuer: "LinkedIn Learning", date: "Nov 2026", hours: "2h 40m" },
+    { slug: "reading-corporate-financial-statements", cat: "fin", title: "Reading Corporate Financial Statements", issuer: "LinkedIn Learning", date: "Nov 2026", hours: "1h 8m" },
+    { slug: "forecasting-using-financial-statements", cat: "model", title: "Forecasting Using Financial Statements", issuer: "LinkedIn Learning", date: "Nov 2026", hours: "2h 5m" },
+    { slug: "presenting-financial-information", cat: "fin", title: "Presenting Financial Information", issuer: "LinkedIn Learning", date: "Nov 2026", hours: "2h 4m" }
   ];
   /* Certifications without an uploaded certificate yet. Add proof: "assets/certificates/file.pdf" when you have it. */
   const otherCerts = [
@@ -610,7 +651,7 @@
   };
   document.getElementById("certGrid").innerHTML = certs.map(c => {
     const pdf = `assets/certificates/${c.slug}.pdf`;
-    return `<article class="cert">
+    return `<article class="cert" data-cat="${c.cat}">
       <a class="cert-thumb" href="${pdf}" data-preview="${pdf}" data-title="${c.title}" aria-label="Preview ${c.title} certificate">
         <img src="assets/thumbs/${c.slug}.png" alt="${c.title} certificate" loading="lazy" width="740" height="571">
       </a>
@@ -625,6 +666,15 @@
   document.getElementById("otherCerts").innerHTML = otherCerts.map(c =>
     `<tr><td>${c.title}</td><td>${c.issuer}</td><td${c.proof ? ' class="ok"' : ''}>${c.proof ? `<a href="${c.proof}" data-preview="${c.proof}" data-title="${c.title}">View certificate</a>` : c.why}</td></tr>`
   ).join("");
+
+  const groups = [["all", "All"], ["fin", "Finance and accounting"], ["model", "Excel, modelling and forecasting"]];
+  const fbox = document.getElementById("certFilters");
+  fbox.innerHTML = groups.map(([k, label], i) => `<button role="tab" aria-selected="${i === 0}" data-f="${k}">${label}<b>${k === "all" ? certs.length : certs.filter(c => c.cat === k).length}</b></button>`).join("");
+  fbox.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    fbox.querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b));
+    document.querySelectorAll("#certGrid .cert").forEach(el => el.hidden = b.dataset.f !== "all" && el.dataset.cat !== b.dataset.f);
+  });
 
   const dlg = document.getElementById("dlg"), frame = document.getElementById("dlgFrame");
   document.addEventListener("click", e => {
