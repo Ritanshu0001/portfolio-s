@@ -155,6 +155,12 @@
   .photos img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 3px; }
   @media (max-width: 560px) { .photos { grid-template-columns: repeat(3, 1fr); } .photos img:nth-child(n+4) { display: none; } }
 
+  .visit-photos { margin: 24px 0 0; display: grid; grid-template-columns: 1.2fr 1fr 1fr; grid-template-rows: auto auto; gap: 8px; max-width: 760px; }
+  .visit-photos img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 3px; aspect-ratio: 1; }
+  .visit-photos img.wide { grid-row: span 2; aspect-ratio: auto; height: 100%; }
+  .visit-photos figcaption { grid-column: 1 / -1; font-size: .86rem; color: #a8bdb2; margin-top: 4px; }
+  @media (max-width: 560px) { .visit-photos { grid-template-columns: 1fr 1fr; } .visit-photos img.wide { grid-row: auto; grid-column: 1 / -1; } }
+
   /* Venture panel (inverted) */
   .venture { background: var(--green); color: var(--white); border-top: 0; }
   .venture .head p, .venture .entry > div > p, .venture .rot dd { color: #cfdcd4; }
@@ -457,9 +463,35 @@
 <section id="experience" class="venture">
   <div class="wrap">
     <div class="head">
-      <h2>Marketing and operations</h2>
-      <p>Industry exposure outside the classroom: a business we ran with real customers and real money, and an industrial visit to a working manufacturing unit.</p>
+      <h2>Industry exposure</h2>
+      <p>Work outside the classroom: an industrial visit to a manufacturing unit, and a business we ran with real customers and real money.</p>
     </div>
+    <article class="entry">
+      <div class="entry-meta"><b>Industrial visit</b><span>M/s J Bhardwaj Enterprises, Kapurthala, Punjab</span><span>OPRM639 Operations Management, LPU</span><span>Team of four</span><span>Visited 24 Nov 2026</span></div>
+      <div>
+        <h3>Industrial visit to M/s J Bhardwaj Enterprises, a machining unit supplying GNA Axles</h3>
+        <p>Our group visited M/s J Bhardwaj Enterprises near Phagwara for a guided walk through the shop floor and a discussion with the owner. It is a job-work unit of 15 to 20 workers that machines steel forgings and bars into axle shafts and spindles for GNA Axles Limited. We studied how the shop actually runs, from the process and layout to capacity, forecasting, technology and location.</p>
+        <dl class="rot">
+          <div><dt>My contribution</dt><dd>Took part in the guided shop-floor visit and owner discussion, documented the evidence, and worked on the analysis and recommendations.</dd></div>
+          <div><dt>Tools and methods</dt><dd>Single-case field study, process flowchart, layout diagram, capacity and utilisation calculation, moving-average forecast, about 85 photographs.</dd></div>
+          <div><dt>Outcome</dt><dd>Identified the CNC machines as the likely bottleneck and proposed a low-cost plan: 5S, a daily output log, lot tags, faster CNC set-ups (SMED), a monthly forecast and basic safety measures.</dd></div>
+        </dl>
+        <p class="learned"><b>What I learned:</b> layout, capacity and forecasting are linked. A cluttered floor lets work-in-progress pile up and hides the bottleneck, and without records a business has no basis for planning how much work it can take on.</p>
+        <figure class="visit-photos">
+          <img class="wide" src="assets/img/visit-group.jpg" alt="Our group with the owner inside the CNC and lathe shed, with a GPS stamp showing the location and date of the visit" loading="lazy" width="718" height="828">
+          <img src="assets/img/visit-cnc.jpg" alt="CNC turning centre on the shop floor" loading="lazy" width="600" height="600">
+          <img src="assets/img/visit-lathe.jpg" alt="Automatic multi-tool lathe" loading="lazy" width="600" height="600">
+          <img src="assets/img/visit-parts.jpg" alt="Machined spindle-type parts" loading="lazy" width="600" height="600">
+          <img src="assets/img/visit-cnc-panel.jpg" alt="CNC control panel" loading="lazy" width="600" height="600">
+          <figcaption>On the visit: our group with the owner (GPS-stamped, 24 Nov 2026), a CNC turning centre, the automatic lathe, finished spindle parts and a CNC control panel.</figcaption>
+        </figure>
+        <figure class="poster">
+          <a href="assets/img/fig-machining-layout.jpg" target="_blank" rel="noopener"><img src="assets/img/fig-machining-layout.jpg" alt="Facility layout diagram of the machining unit showing machines, storage areas and loading bays" loading="lazy" width="1178" height="932"></a>
+          <figcaption>From the report: the facility layout our group drew from observation.</figcaption>
+        </figure>
+        <div class="evidence"><span class="label">Evidence</span><a class="btn btn-line btn-sm" href="assets/reports/machining-unit-operations-study.pdf" data-preview="assets/reports/machining-unit-operations-study.pdf" data-title="Operations study: machining unit">Read the report</a><a class="btn btn-line btn-sm" href="assets/reports/machining-unit-operations-study.pdf" download>Download PDF</a></div>
+      </div>
+    </article>
     <article class="entry">
       <div class="entry-meta"><b>Live project, startup</b><span>MKTM503 Brand the Unbranded, LPU</span><span>Team of three</span><span>Phagwara, Sep 2026</span></div>
       <div>
@@ -497,24 +529,6 @@
         </div>
       </div>
     </article>
-    <article class="entry">
-      <div class="entry-meta"><b>Industry visit, field study</b><span>OPRM639 Operations Management, LPU</span><span>Team of four</span><span>Visited 24 Nov 2026</span></div>
-      <div>
-        <h3>Operations study of an auto-component machining unit supplying GNA Axles</h3>
-        <p>Our group visited M/s J Bhardwaj Enterprises near Phagwara, a job-work unit of 15 to 20 workers that machines steel forgings and bars into axle shafts and spindles for GNA Axles Limited. We studied how the shop actually runs, from the process and layout to capacity, forecasting, technology and location.</p>
-        <dl class="rot">
-          <div><dt>My contribution</dt><dd>Took part in the guided shop-floor visit and owner discussion, documented the evidence, and worked on the analysis and recommendations.</dd></div>
-          <div><dt>Tools and methods</dt><dd>Single-case field study, process flowchart, layout diagram, capacity and utilisation calculation, moving-average forecast, about 85 photographs.</dd></div>
-          <div><dt>Outcome</dt><dd>Identified the CNC machines as the likely bottleneck and proposed a low-cost plan: 5S, a daily output log, lot tags, faster CNC set-ups (SMED), a monthly forecast and basic safety measures.</dd></div>
-        </dl>
-        <p class="learned"><b>What I learned:</b> layout, capacity and forecasting are linked. A cluttered floor lets work-in-progress pile up and hides the bottleneck, and without records a business has no basis for planning how much work it can take on.</p>
-        <figure class="poster">
-          <a href="assets/img/fig-machining-layout.jpg" target="_blank" rel="noopener"><img src="assets/img/fig-machining-layout.jpg" alt="Facility layout diagram of the machining unit showing machines, storage areas and loading bays" loading="lazy" width="1178" height="965"></a>
-          <figcaption>From the report: the facility layout our group drew from observation.</figcaption>
-        </figure>
-        <div class="evidence"><span class="label">Evidence</span><a class="btn btn-line btn-sm" href="assets/reports/machining-unit-operations-study.pdf" data-preview="assets/reports/machining-unit-operations-study.pdf" data-title="Operations study: machining unit">Read the report</a><a class="btn btn-line btn-sm" href="assets/reports/machining-unit-operations-study.pdf" download>Download PDF</a></div>
-      </div>
-    </article>
   </div>
 </section>
 
@@ -533,7 +547,7 @@
       </a>
       <div>
         <h3>EY AI Literacy Program</h3>
-        <p class="meta">Ernst &amp; Young Associates LLP, eLearning, Sep to Nov 2026. 11 programs, mostly 2 hours each, each with its own certificate number.</p>
+        <p class="meta">Ernst &amp; Young Associates LLP, eLearning, Sep to Nov 2026. 11 programs, mostly 2 hours each, listed in the order I completed them.</p>
         <table class="rows ey-list">
           <thead><tr><th>Program</th><th>Completed</th><th>Certificate</th></tr></thead>
           <tbody id="eyCerts"></tbody>
@@ -677,16 +691,16 @@
     { slug: "presenting-financial-information", cat: "fin", title: "Presenting Financial Information", issuer: "LinkedIn Learning", date: "Nov 2026", hours: "2h 4m" }
   ];
   const ey = [
-    ["ai-in-spreadsheets", "AI in Spreadsheets", "Oct 10, 2026"],
-    ["ai-for-productivity", "AI for Productivity", "Sep 20, 2026"],
-    ["responsible-ai-and-ethics", "Responsible AI &amp; Ethics", "Nov 16, 2026"],
-    ["agentic-ai", "Agentic AI", "Nov 7, 2026"],
-    ["ai-powered-cybersecurity", "AI-Powered Cybersecurity", "Oct 29, 2026"],
     ["ai-literacy-essentials", "AI Literacy Essentials", "Sep 12, 2026"],
-    ["entrepreneurship-and-innovation", "Entrepreneurship &amp; Innovation", "Nov 10, 2026"],
-    ["information-and-media-literacy", "Information &amp; Media Literacy", "Oct 29, 2026"],
-    ["design-thinking-ux-ui", "Design Thinking &amp; UX/UI Fundamentals", "Oct 29, 2026"],
+    ["ai-for-productivity", "AI for Productivity", "Sep 20, 2026"],
     ["ai-creativity", "AI Creativity", "Oct 3, 2026"],
+    ["ai-in-spreadsheets", "AI in Spreadsheets", "Oct 10, 2026"],
+    ["ai-powered-cybersecurity", "AI-Powered Cybersecurity", "Oct 29, 2026"],
+    ["design-thinking-ux-ui", "Design Thinking &amp; UX/UI Fundamentals", "Oct 29, 2026"],
+    ["information-and-media-literacy", "Information &amp; Media Literacy", "Oct 29, 2026"],
+    ["agentic-ai", "Agentic AI", "Nov 7, 2026"],
+    ["entrepreneurship-and-innovation", "Entrepreneurship &amp; Innovation", "Nov 10, 2026"],
+    ["responsible-ai-and-ethics", "Responsible AI &amp; Ethics", "Nov 16, 2026"],
     ["ai-for-career-readiness", "AI for Career Readiness", "Nov 23, 2026"]
   ];
   document.getElementById("eyCerts").innerHTML = ey.map(([slug, title, date]) => {
