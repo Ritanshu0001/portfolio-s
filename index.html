@@ -155,12 +155,6 @@
   .photos img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 3px; }
   @media (max-width: 560px) { .photos { grid-template-columns: repeat(3, 1fr); } .photos img:nth-child(n+4) { display: none; } }
 
-  .visit-photos { margin: 24px 0 0; display: grid; grid-template-columns: 1.2fr 1fr 1fr; grid-template-rows: auto auto; gap: 8px; max-width: 760px; }
-  .visit-photos img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 3px; aspect-ratio: 1; }
-  .visit-photos img.wide { grid-row: span 2; aspect-ratio: auto; height: 100%; }
-  .visit-photos figcaption { grid-column: 1 / -1; font-size: .86rem; color: #a8bdb2; margin-top: 4px; }
-  @media (max-width: 560px) { .visit-photos { grid-template-columns: 1fr 1fr; } .visit-photos img.wide { grid-row: auto; grid-column: 1 / -1; } }
-
   /* Venture panel (inverted) */
   .venture { background: var(--green); color: var(--white); border-top: 0; }
   .venture .head p, .venture .entry > div > p, .venture .rot dd { color: #cfdcd4; }
@@ -477,14 +471,6 @@
           <div><dt>Outcome</dt><dd>Identified the CNC machines as the likely bottleneck and proposed a low-cost plan: 5S, a daily output log, lot tags, faster CNC set-ups (SMED), a monthly forecast and basic safety measures.</dd></div>
         </dl>
         <p class="learned"><b>What I learned:</b> layout, capacity and forecasting are linked. A cluttered floor lets work-in-progress pile up and hides the bottleneck, and without records a business has no basis for planning how much work it can take on.</p>
-        <figure class="visit-photos">
-          <img class="wide" src="assets/img/visit-group.jpg" alt="Our group with the owner inside the CNC and lathe shed, with a GPS stamp showing the location and date of the visit" loading="lazy" width="718" height="828">
-          <img src="assets/img/visit-cnc.jpg" alt="CNC turning centre on the shop floor" loading="lazy" width="600" height="600">
-          <img src="assets/img/visit-lathe.jpg" alt="Automatic multi-tool lathe" loading="lazy" width="600" height="600">
-          <img src="assets/img/visit-parts.jpg" alt="Machined spindle-type parts" loading="lazy" width="600" height="600">
-          <img src="assets/img/visit-cnc-panel.jpg" alt="CNC control panel" loading="lazy" width="600" height="600">
-          <figcaption>On the visit: our group with the owner (GPS-stamped, 24 Nov 2026), a CNC turning centre, the automatic lathe, finished spindle parts and a CNC control panel.</figcaption>
-        </figure>
         <figure class="poster">
           <a href="assets/img/fig-machining-layout.jpg" target="_blank" rel="noopener"><img src="assets/img/fig-machining-layout.jpg" alt="Facility layout diagram of the machining unit showing machines, storage areas and loading bays" loading="lazy" width="1178" height="932"></a>
           <figcaption>From the report: the facility layout our group drew from observation.</figcaption>
