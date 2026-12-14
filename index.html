@@ -188,6 +188,13 @@
   .cert .meta { font-size: .85rem; color: var(--muted); }
   .cert .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
   .more-certs { margin-top: 48px; }
+  .ey { display: grid; gap: 28px; margin-top: 64px; padding-top: 36px; border-top: 2px solid var(--ink); }
+  @media (min-width: 900px) { .ey { grid-template-columns: 300px 1fr; gap: 48px; align-items: start; } }
+  .ey-thumb { display: block; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; box-shadow: 0 14px 30px -22px rgba(20,38,32,.5); }
+  .ey-thumb img { width: 100%; height: auto; display: block; }
+  .ey h3 { font-size: 1.45rem; }
+  .ey .meta { color: var(--muted); font-size: .92rem; margin: 6px 0 14px; }
+  .ey-list td a { color: var(--green); }
   .more-certs h3 { font-size: 1.35rem; margin-bottom: 8px; }
   .rows { width: 100%; border-collapse: collapse; font-size: .98rem; }
   .rows th { text-align: left; font-weight: 600; font-size: .86rem; color: var(--muted); padding: 10px 12px 10px 0; border-bottom: 2px solid var(--ink); }
@@ -515,10 +522,24 @@
   <div class="wrap">
     <div class="head">
       <h2>Certificates and skill development</h2>
-      <p>Eleven LinkedIn Learning courses in finance, accounting and Excel, about 25 hours of study, each with a certificate you can open and verify. Select a certificate to preview it.</p>
+      <p>Eleven LinkedIn Learning courses in finance, accounting and Excel (about 25 hours), plus EY's AI Literacy Program (11 certificates). Every certificate opens here so it can be verified.</p>
     </div>
     <div class="filters" role="tablist" aria-label="Filter certificates" id="certFilters"></div>
     <div class="certs" id="certGrid"></div>
+
+    <div class="ey">
+      <a class="ey-thumb" href="assets/certificates/ey/ai-in-spreadsheets.pdf" data-preview="assets/certificates/ey/ai-in-spreadsheets.pdf" data-title="EY: AI in Spreadsheets" aria-label="Preview the EY AI in Spreadsheets certificate">
+        <img src="assets/thumbs/ey-ai-in-spreadsheets.png" alt="EY certificate of completion: AI in Spreadsheets" loading="lazy" width="900" height="637">
+      </a>
+      <div>
+        <h3>EY AI Literacy Program</h3>
+        <p class="meta">Ernst &amp; Young Associates LLP, eLearning, Sep to Nov 2026. 11 programs, mostly 2 hours each, each with its own certificate number.</p>
+        <table class="rows ey-list">
+          <thead><tr><th>Program</th><th>Completed</th><th>Certificate</th></tr></thead>
+          <tbody id="eyCerts"></tbody>
+        </table>
+      </div>
+    </div>
 
     <div class="more-certs">
       <h3>Other certifications</h3>
@@ -556,6 +577,7 @@
         <tr><td>Workforce and labour data analysis</td><td>PLFS youth unemployment project</td></tr>
         <tr><td>Professional communication</td><td>Email interview with an industry professional for the HR study</td></tr>
         <tr><td>Business storytelling and presentation</td><td>Presenting Financial Information certificate; project presentations</td></tr>
+        <tr><td>AI tools for analysis</td><td>EY AI Literacy Program: AI in Spreadsheets, AI for Productivity, Responsible AI &amp; Ethics, Agentic AI</td></tr>
         <tr><td>Tools</td><td>MS Excel, Google Sheets, MS Office, PowerPoint, Tally, Canva</td></tr>
         <tr><td>Power skills</td><td>Analytical thinking, communication, adaptability, teamwork</td></tr>
       </tbody>
@@ -576,7 +598,7 @@
       </a>
       <a class="profile" href="#certificates">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></span>
-        <div><b>LinkedIn Learning</b><span>11 finance and Excel certificates, verifiable on this page</span></div><span class="go">View</span>
+        <div><b>Certificates</b><span>11 LinkedIn Learning and 11 EY certificates, verifiable on this page</span></div><span class="go">View</span>
       </a>
       <a class="profile" href="https://www.instagram.com/the.resin._studio/" target="_blank" rel="noopener">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
@@ -654,10 +676,28 @@
     { slug: "forecasting-using-financial-statements", cat: "model", title: "Forecasting Using Financial Statements", issuer: "LinkedIn Learning", date: "Nov 2026", hours: "2h 5m" },
     { slug: "presenting-financial-information", cat: "fin", title: "Presenting Financial Information", issuer: "LinkedIn Learning", date: "Nov 2026", hours: "2h 4m" }
   ];
+  const ey = [
+    ["ai-in-spreadsheets", "AI in Spreadsheets", "Oct 10, 2026"],
+    ["ai-for-productivity", "AI for Productivity", "Sep 20, 2026"],
+    ["responsible-ai-and-ethics", "Responsible AI &amp; Ethics", "Nov 16, 2026"],
+    ["agentic-ai", "Agentic AI", "Nov 7, 2026"],
+    ["ai-powered-cybersecurity", "AI-Powered Cybersecurity", "Oct 29, 2026"],
+    ["ai-literacy-essentials", "AI Literacy Essentials", "Sep 12, 2026"],
+    ["entrepreneurship-and-innovation", "Entrepreneurship &amp; Innovation", "Nov 10, 2026"],
+    ["information-and-media-literacy", "Information &amp; Media Literacy", "Oct 29, 2026"],
+    ["design-thinking-ux-ui", "Design Thinking &amp; UX/UI Fundamentals", "Oct 29, 2026"],
+    ["ai-creativity", "AI Creativity", "Oct 3, 2026"],
+    ["ai-for-career-readiness", "AI for Career Readiness", "Nov 23, 2026"]
+  ];
+  document.getElementById("eyCerts").innerHTML = ey.map(([slug, title, date]) => {
+    const f = `assets/certificates/ey/${slug}.pdf`;
+    return `<tr><td>${title}</td><td>${date}</td><td class="ok"><a href="${f}" data-preview="${f}" data-title="EY: ${title}">View</a></td></tr>`;
+  }).join("");
+
   /* Certifications without an uploaded certificate yet. Add proof: "assets/certificates/file.pdf" when you have it. */
   const otherCerts = [
-    { title: "Excel Modelling and Stock Trading", issuer: "LPU", why: "Spreadsheet models for market and stock analysis" },
-    { title: "AI Literacy Essential Program", issuer: "EY", why: "Using AI tools responsibly in analysis work" }
+    { title: "Excel Modelling and Stock Trading", issuer: "LPU", why: "Spreadsheet models for market and stock analysis" }
+
   ];
 
   const icon = {
