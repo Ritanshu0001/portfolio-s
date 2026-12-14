@@ -62,13 +62,21 @@
 
   /* Hero */
   .hero .wrap { display: grid; gap: 48px; padding-top: 64px; padding-bottom: 80px; }
-  @media (min-width: 960px) { .hero .wrap { grid-template-columns: 1.25fr 1fr; gap: 72px; align-items: end; padding-top: 96px; padding-bottom: 104px; } }
+  @media (min-width: 960px) { .hero .wrap { grid-template-columns: 1.4fr 1fr; gap: 72px; align-items: center; padding-top: 96px; padding-bottom: 104px; } }
   .kicker { font-size: .95rem; color: var(--ink-soft); }
   .kicker b { font-weight: 600; color: var(--green); }
   .hero h1 { font-size: clamp(3.4rem, 9vw, 6.6rem); line-height: .95; letter-spacing: -.03em; margin: 18px 0 28px; }
   .aspiration { font: 400 clamp(1.2rem, 2.1vw, 1.45rem)/1.5 var(--serif); max-width: 32em; color: var(--ink); }
   .aspiration-note { margin-top: 18px; color: var(--ink-soft); max-width: 36em; }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+  /* Portrait with the statement pinned over its corner */
+  .hero-side { position: relative; }
+  .portrait { margin: 0 0 0 auto; width: min(100%, 400px); aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden; box-shadow: 0 24px 48px -30px rgba(20,38,32,.55); }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .portrait figcaption { display: none; }
+  @media (max-width: 959px) { .portrait { margin: 0 auto; width: min(100%, 340px); } }
+  .venture .statement { color: var(--ink); max-width: 460px; margin-top: 26px; }
 
   /* The statement: the page's one bold element */
   .statement { background: var(--white); border: 1px solid var(--rule); border-radius: 4px; padding: 28px 28px 24px; box-shadow: 0 1px 0 var(--rule), 0 24px 48px -30px rgba(20,38,32,.45); position: relative; }
@@ -243,12 +251,13 @@
 
   /* One orchestrated moment: the statement totals itself on load */
   @media (prefers-reduced-motion: no-preference) {
-    .ledger tr { opacity: 0; animation: post .5s ease forwards; }
+    .statement:not(.play) .ledger tr { opacity: 0; }
+    .statement.play .ledger tr { opacity: 0; animation: post .5s ease forwards; }
     .ledger tr:nth-child(1) { animation-delay: .25s; }
     .ledger tr:nth-child(2) { animation-delay: .55s; }
     .ledger tr:nth-child(3) { animation-delay: 1.05s; }
     .ledger tr:nth-child(4) { animation-delay: 1.4s; }
-    .ledger tr.total td.amt span { border-bottom-color: transparent; animation: rule .5s 1.4s ease forwards; }
+    .statement.play .ledger tr.total td.amt span { border-bottom-color: transparent; animation: rule .5s 1.4s ease forwards; }
   }
   @keyframes post { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
   @keyframes rule { to { border-bottom-color: var(--ink); } }
@@ -296,17 +305,11 @@
       </div>
     </div>
 
-    <aside class="statement" aria-label="The Resin Studio trading summary">
-      <h2>The Resin Studio</h2>
-      <p class="sub">Trading summary of our student venture, in rupees</p>
-      <table class="ledger">
-        <tr><td>Revenue from 64 orders</td><td class="amt">24,110</td></tr>
-        <tr class="less"><td>Less: materials and packaging</td><td class="amt">(6,800)</td></tr>
-        <tr class="total"><td>Profit</td><td class="amt"><span>17,310</span></td></tr>
-        <tr class="ratio"><td>Profit margin</td><td class="amt">71.8%</td></tr>
-      </table>
-      <p class="foot">Details in <a href="#experience">live venture</a>.</p>
-    </aside>
+    <div class="hero-side">
+    <figure class="portrait">
+      <img src="assets/img/taanvi-sharma.jpg" alt="Portrait of Taanvi Sharma" width="752" height="940" fetchpriority="high">
+    </figure>
+    </div>
   </div>
 </header>
 
@@ -452,12 +455,17 @@
           <div><dt>Brand and positioning</dt><dd>Positioned as personal, affordable gifting with made-to-order customisation as the point of difference. Pastel brand palette, branded packaging with a thank-you note, and a made-to-order model that avoids unsold stock.</dd></div>
           <div><dt>Outcome</dt><dd>64 orders including repeat customers, ₹24,110 revenue on ₹6,800 cost, and ₹17,310 profit.</dd></div>
         </dl>
-        <div class="figs">
-          <div><b class="num">64</b><span>orders</span></div>
-          <div><b class="num">₹24,110</b><span>revenue</span></div>
-          <div><b class="num">₹17,310</b><span>profit</span></div>
-          <div><b class="num">71.8%</b><span>profit margin</span></div>
-        </div>
+        <aside class="statement" aria-label="The Resin Studio trading summary">
+      <h2>The Resin Studio</h2>
+      <p class="sub">Trading summary of our student venture, in rupees</p>
+      <table class="ledger">
+        <tr><td>Revenue from 64 orders</td><td class="amt">24,110</td></tr>
+        <tr class="less"><td>Less: materials and packaging</td><td class="amt">(6,800)</td></tr>
+        <tr class="total"><td>Profit</td><td class="amt"><span>17,310</span></td></tr>
+        <tr class="ratio"><td>Profit margin</td><td class="amt">71.8%</td></tr>
+      </table>
+      <p class="foot">From our order and cost tracker.</p>
+    </aside>
         <div class="photos">
           <img src="assets/img/resin-1.jpg" alt="Resin keychains with pressed flowers" loading="lazy" width="600" height="600">
           <img src="assets/img/resin-2.jpg" alt="Resin initial letters with evil-eye charms" loading="lazy" width="600" height="600">
@@ -689,6 +697,8 @@
   document.getElementById("dlgClose").onclick = () => dlg.close();
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener("close", () => { frame.src = "about:blank"; });
+  const st = document.querySelector(".statement");
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("play"); o.disconnect(); } }), { threshold: .4 }).observe(st);
   document.getElementById("yr").textContent = new Date().getFullYear();
 </script>
 </body>
